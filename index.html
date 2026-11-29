@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Car Wash</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#071b35;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+nav button{background:none;color:white;border:0;padding:12px;cursor:pointer;font-size:15px}
+.hero{background:linear-gradient(90deg,#06172cdd,#06172c55),url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;padding:110px 8%;min-height:430px}
+.hero h1{font-size:clamp(35px,6vw,60px);max-width:650px}
+.hero p{font-size:19px;max-width:500px;line-height:1.6}
+.btn{background:#08a6e8;color:white;border:0;padding:14px 25px;border-radius:7px;font-weight:bold;cursor:pointer}
+section{padding:55px 7%;text-align:center}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.service{background:white;padding:28px;border-radius:12px;box-shadow:0 5px 20px #0000000b}
+.service h3{color:#087cb7}
+#staff{display:none;max-width:420px;margin:40px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 5px 25px #0002}
+input{width:100%;padding:14px;margin:10px 0 18px;border:1px solid #ccd4df;border-radius:6px}
+footer{background:#071b35;color:white;text-align:center;padding:25px}
+@media(max-width:600px){header{padding:15px 4%;flex-wrap:wrap}.hero{padding:75px 7%}.hero p{font-size:16px}nav button{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PREMIUM CAR WASH</div>
+<nav>
+<button onclick="showHome()">HOME</button>
+<button onclick="showStaff()">STAFF LOGIN</button>
+</nav>
+</header>
+
+<div id="home">
+<div class="hero">
+<h1>Give Your Car the Care It Deserves</h1>
+<p>Professional car washing, detailing and vehicle care services. Quality cleaning with exceptional service.</p>
+<button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">OUR SERVICES</button>
+</div>
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="service"><h3>Exterior Wash</h3><p>Professional exterior cleaning and shine.</p></div>
+<div class="service"><h3>Interior Cleaning</h3><p>Complete interior cleaning and vacuuming.</p></div>
+<div class="service"><h3>Full Car Wash</h3><p>Complete interior and exterior care.</p></div>
+<div class="service"><h3>Car Detailing</h3><p>Premium vehicle detailing services.</p></div>
+</div>
+</section>
+</div>
+
+<div id="staff">
+<h2>Staff Login</h2>
+<p>Authorized employees only</p>
+<form onsubmit="login(event)">
+<label>Username</label>
+<input id="username" required placeholder="Enter username">
+<label>Password</label>
+<input id="password" type="password" required placeholder="Enter password">
+<button class="btn" type="submit" style="width:100%">LOGIN</button>
+<p id="message"></p>
+</form>
+</div>
+
+<footer>Premium Car Wash | Professional Vehicle Care</footer>
+
+<script>
+function showHome(){
+document.getElementById('home').style.display='block';
+document.getElementById('staff').style.display='none';
+}
+function showStaff(){
+document.getElementById('home').style.display='none';
+document.getElementById('staff').style.display='block';
+}
+function login(e){
+e.preventDefault();
+
+if(document.getElementById('username').value.trim().toUpperCase()==='STAFF' &&
+document.getElementById('password').value==='123'){
+
+window.open('https://script.google.com/macros/s/AKfycbyFAxxuSm6RxdLnhPG3hgrdoX8BenJTsKGRVtkgrgiyP0wDabkc9RvXhsm30-_AhsN7Nw/exec','_blank');
+}else{
+document.getElementById('message').textContent='Incorrect username or password.';
+}
+}
+</script>
+</body>
+</html>
+
