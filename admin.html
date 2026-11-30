@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shine Auto Care | Admin Portal</title>
+<style>
+:root{--navy:#101b35;--blue:#2563eb;--bg:#f3f6fb;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--blue);color:white;font-weight:600}
+button.secondary{background:#e8edf5;color:#26334b}
+button.danger{background:#dc3545}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8dfeb;border-radius:8px;background:white}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#101b35,#244c86)}
+.loginbox{background:white;width:100%;max-width:410px;padding:35px;border-radius:18px;box-shadow:0 20px 60px #0003}
+.logo{font-size:25px;font-weight:800;color:#14264a}
+.logo span{color:#2877e8}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
+.loginbox button{width:100%;margin-top:20px}
+.error{color:#c62828;font-size:13px;margin-top:12px}
+.app{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:235px;background:var(--navy);color:white;padding:25px 16px}
+.brand{font-size:20px;font-weight:800;padding:8px 12px 30px}
+.brand span{color:#60a5fa}
+.nav{width:100%;text-align:left;margin:4px 0;background:transparent;color:#cbd5e1;font-weight:500}
+.nav.active,.nav:hover{background:#263958;color:white}
+.main{margin-left:235px;padding:28px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.top h1{font-size:25px;margin:0}
+.panel{background:white;border:1px solid #e5eaf1;border-radius:13px;padding:20px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.metric{background:white;padding:20px;border-radius:13px;border:1px solid #e5eaf1}
+.metric small{color:var(--muted)}
+.metric strong{display:block;font-size:25px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #edf0f5;white-space:nowrap}
+th{color:#526078;background:#f8fafc}
+.tablewrap{overflow:auto}
+.hidden{display:none!important}
+.status{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:850px){
+.sidebar{position:static;width:100%;padding:12px;display:flex;flex-wrap:wrap;gap:5px}
+.brand{width:100%;padding:8px}
+.nav{width:auto;font-size:12px;padding:9px}
+.main{margin:0;padding:15px}
+.cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+.cards,.grid2,.fields{grid-template-columns:1fr}
+.top{align-items:flex-start;flex-direction:column}
+.metric strong{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="loginScreen">
+ <div class="loginbox">
+  <div class="logo">SHINE <span>AUTO CARE</span></div>
+  <div class="sub">STAFF MANAGEMENT PORTAL</div>
+  <h2>Administrator Login</h2>
+  <form id="loginForm">
+   <label>Username</label>
+   <input id="username" value="ADMIN" required autocomplete="username">
+   <label>Password</label>
+   <input id="password" type="password" required autocomplete="current-password">
+   <button id="loginButton">Sign In</button>
+   <div class="error" id="loginError"></div>
+  </form>
+ </div>
+</section>
+
+<section class="app" id="app">
+ <aside class="sidebar">
+  <div class="brand">SHINE <span>AUTO CARE</span></div>
+  <button class="nav active" data-page="dashboard">Dashboard</button>
+  <button class="nav" data-page="new">New Transaction</button>
+  <button class="nav" data-page="history">Transaction History</button>
+  <button class="nav" data-page="closing">Daily Closing</button>
+  <button class="nav" data-page="masters">Masters</button>
+  <button class="nav" id="logout">Sign Out</button>
+ </aside>
+
+ <main class="main">
+  <div class="top">
+   <div><h1 id="pageTitle">Dashboard</h1><div class="status" id="welcome"></div></div>
+   <button class="secondary" onclick="refreshPage()">Refresh</button>
+  </div>
+
+  <section id="dashboardPage">
+   <div class="cards">
+    <div class="metric"><small>Today's Sales</small><strong id="sales">AED 0.00</strong></div>
+    <div class="metric"><small>Receipts</small><strong id="receipts">AED 0.00</strong></div>
+    <div class="metric"><small>Today's Expenses</small><strong id="expenses">AED 0.00</strong></div>
+    <div class="metric"><small>Net Amount</small><strong id="net">AED 0.00</strong></div>
+   </div>
+   <div class="grid2">
+    <div class="metric"><small>Cash Received</small><strong id="cash">AED 0.00</strong></div>
+    <div class="metric"><small>Card Received</small><strong id="card">AED 0.00</strong></div>
+   </div>
+   <div class="panel">
+    <h3>Recent Transactions</h3>
+    <div class="tablewrap" id="recentTable">Loading...</div>
+   </div>
+  </section>
+
+  <section id="newPage" class="hidden">
+   <div class="panel">
+    <h3>Record Transaction</h3>
+    <form id="transactionForm">
+     <div class="fields">
+      <div><label>Transaction Type</label>
+       <select id="type"><option>Sale</option><option>Receipt</option><option>Expense</option></select>
+      </div>
+      <div><label>Date</label><input type="date" id="date" required></div>
+      <div><label>Category / Expense Head</label><select id="category"></select></div>
+      <div><label>Payment Method</label>
+       <select id="paymentMethod"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Credit</option></select>
+      </div>
+      <div><label>Customer</label><input id="customer" placeholder="Customer name"></div>
+      <div><label>Vehicle Plate Number</label><input id="vehiclePlate" placeholder="Vehicle plate"></div>
+      <div><label>Amount (AED)</label><input type="number" id="amount" min="0.01" step="0.01" required></div>
+      <div><label>VAT (AED)</label><input type="number" id="vat" min="0" step="0.01" value="0"></div>
+      <div><label>Discount (AED)</label><input type="number" id="discount" min="0" step="0.01" value="0"></div>
+      <div><label>Reference</label><input id="reference" placeholder="Invoice / receipt reference"></div>
+     </div>
+     <label>Description</label><textarea id="description" rows="2"></textarea>
+     <div class="panel" style="margin-top:16px;background:#f8fafc">
+      <small>Total Amount</small><h2 id="total">AED 0.00</h2>
+     </div>
+     <button id="saveButton">Save Transaction</button>
+     <button type="reset" class="secondary">Clear</button>
+    </form>
+    <div id="saveMessage" class="status"></div>
+   </div>
+  </section>
+
+  <section id="historyPage" class="hidden">
+   <div class="panel">
+    <h3>Transaction History</h3>
+    <div class="fields">
+     <div><label>Search</label><input id="search" placeholder="Customer, plate, ID..."></div>
+     <div><label>Transaction Date</label><input type="date" id="filterDate"></div>
+    </div>
+    <div class="actions"><button onclick="loadHistory()">Search</button><button class="secondary" onclick="clearFilters()">Clear Filters</button></div>
+    <div class="tablewrap" id="historyTable" style="margin-top:18px"></div>
+   </div>
+  </section>
+
+  <section id="closingPage" class="hidden">
+   <div class="panel">
+    <h3>Daily Cash Closing</h3>
+    <form id="closingForm">
+     <label>Closing Date</label><input type="date" id="closingDate" required>
+     <label>Opening Cash (AED)</label><input type="number" id="openingCash" min="0" step=".01" value="0">
+     <label>Actual Cash in Drawer (AED)</label><input type="number" id="actualCash" min="0" step=".01" required>
+     <label>Remarks</label><textarea id="remarks" rows="2"></textarea>
+     <button style="margin-top:18px">Submit Daily Closing</button>
+    </form>
+    <div id="closingMessage" class="status"></div>
+   </div>
+  </section>
+
+  <section id="mastersPage" class="hidden">
+   <div class="panel">
+    <h3>Available Master Data</h3>
+    <p class="status">These lists are currently managed in your Google Sheets database.</p>
+    <div class="grid2">
+     <div><h4>Service / Income Categories</h4><div id="masterCategories"></div></div>
+     <div><h4>Expense Heads</h4><div id="masterExpenses"></div></div>
+     <div><h4>Payment Methods</h4><div id="masterPayments"></div></div>
+    </div>
+   </div>
+  </section>
+ </main>
+</section>
+
+<script>
+const API = "https://shine-auto-care-api.projectrelated2026.workers.dev/";
+let token = "";
+let masters = {};
+
+const $ = id => document.getElementById(id);
+const money = n => "AED " + Number(n || 0).toLocaleString("en-AE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today = () => new Date().toLocaleDateString("en-CA");
+
+async function api(action,data={}) {
+ const response = await fetch(API,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({action,token,...data})
+ });
+ const result = await response.json();
+ if(!result.success) throw new Error(result.message || "Request failed");
+ return result.data;
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ $("loginButton").disabled=true;
+ $("loginError").textContent="Signing in...";
+ try {
+  const result=await api("login",{username:$("username").value.trim(),password:$("password").value});
+  token=result.token;
+  $("loginScreen").style.display="none";
+  $("app").style.display="block";
+  $("welcome").textContent="Signed in as "+result.username;
+  $("date").value=today();
+  $("closingDate").value=today();
+  await loadMasters();
+  await loadDashboard();
+ } catch(err) {
+  $("loginError").textContent=err.message;
+ } finally {
+  $("loginButton").disabled=false;
+ }
+});
+
+$("logout").onclick=()=>{
+ token="";
+ $("app").style.display="none";
+ $("loginScreen").style.display="grid";
+ $("password").value="";
+ $("loginError").textContent="";
+};
+
+document.querySelectorAll(".nav[data-page]").forEach(btn=>{
+ btn.onclick=()=>showPage(btn.dataset.page,btn);
+});
+
+function showPage(page,button){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(page+"Page").classList.remove("hidden");
+ document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ $("pageTitle").textContent=({dashboard:"Dashboard",new:"New Transaction",history:"Transaction History",closing:"Daily Closing",masters:"Masters"})[page];
+ if(page==="dashboard")loadDashboard();
+ if(page==="history")loadHistory();
+}
+
+async function loadMasters(){
+ masters=await api("getMasters");
+ fillCategory();
+ $("masterCategories").innerHTML=listHTML(masters.categories);
+ $("masterExpenses").innerHTML=listHTML(masters.expenseHeads);
+ $("masterPayments").innerHTML=listHTML(masters.paymentMethods);
+}
+
+function listHTML(items){
+ return "<ul>"+(items||[]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+"</ul>";
+}
+
+function fillCategory(){
+ const type=$("type").value;
+ const items=type==="Expense"?masters.expenseHeads:masters.categories;
+ $("category").innerHTML=(items||[]).map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
+}
+
+$("type").onchange=fillCategory;
+
+async function loadDashboard(){
+ try{
+  const d=await api("dashboard");
+  $("sales").textContent=money(d.sales);
+  $("receipts").textContent=money(d.receipts);
+  $("expenses").textContent=money(d.expenses);
+  $("net").textContent=money(d.net);
+  $("cash").textContent=money(d.cash);
+  $("card").textContent=money(d.card);
+  $("recentTable").innerHTML=tableHTML(d.recent||[]);
+ }catch(e){$("recentTable").textContent=e.message;}
+}
+
+function tableHTML(rows){
+ if(!rows.length)return "<p class='status'>No transactions found.</p>";
+ return `<table><thead><tr><th>ID</th><th>Date</th><th>Type</th><th>Category</th><th>Customer</th><th>Total</th><th>Payment</th></tr></thead><tbody>`+
+ rows.map(r=>`<tr><td>${escapeHTML(r.transactionId)}</td><td>${escapeHTML(r.date)}</td><td>${escapeHTML(r.type)}</td><td>${escapeHTML(r.category)}</td><td>${escapeHTML(r.customer)}</td><td>${money(r.totalAmount)}</td><td>${escapeHTML(r.paymentMethod)}</td></tr>`).join("")+
+ "</tbody></table>";
+}
+
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function calculateTotal(){
+ const amount=Number($("amount").value)||0;
+ const vat=Number($("vat").value)||0;
+ const discount=Number($("discount").value)||0;
+ $("total").textContent=money(amount+vat-discount);
+}
+["amount","vat","discount"].forEach(id=>$(id).addEventListener("input",calculateTotal));
+
+$("transactionForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ $("saveButton").disabled=true;
+ $("saveMessage").textContent="Saving...";
+ try{
+  const result=await api("saveTransaction",{
+   type:$("type").value,date:$("date").value,category:$("category").value,
+   paymentMethod:$("paymentMethod").value,customer:$("customer").value,
+   vehiclePlate:$("vehiclePlate").value,amount:$("amount").value,
+   vat:$("vat").value,discount:$("discount").value,
+   reference:$("reference").value,description:$("description").value
+  });
+  $("saveMessage").textContent="Saved successfully. Transaction: "+result.transactionId;
+  $("transactionForm").reset();
+  $("date").value=today();
+  $("vat").value="0";$("discount").value="0";
+  calculateTotal();fillCategory();
+  await loadDashboard();
+ }catch(err){$("saveMessage").textContent="Error: "+err.message;}
+ finally{$("saveButton").disabled=false;}
+});
+
+async function loadHistory(){
+ $("historyTable").textContent="Loading...";
+ try{
+  const rows=await api("getTransactions",{
+   date:$("filterDate").value,
+   search:$("search").value
+  });
+  $("historyTable").innerHTML=tableHTML(rows);
+ }catch(e){$("historyTable").textContent=e.message;}
+}
+
+function clearFilters(){
+ $("filterDate").value="";$("search").value="";loadHistory();
+}
+
+$("closingForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!confirm("Submit daily closing? This cannot currently be edited."))return;
+ try{
+  const result=await api("closeDay",{
+   date:$("closingDate").value,
+   openingCash:$("openingCash").value,
+   actualCash:$("actualCash").value,
+   remarks:$("remarks").value
+  });
+  $("closingMessage").textContent="Closing saved. Expected cash: "+money(result.expectedCash)+" | Difference: "+money(result.difference);
+ }catch(err){$("closingMessage").textContent="Error: "+err.message;}
+});
+
+async function refreshPage(){
+ const active=document.querySelector(".nav.active");
+ const page=active?.dataset.page||"dashboard";
+ if(page==="dashboard")await loadDashboard();
+ if(page==="history")await loadHistory();
+}
+
+calculateTotal();
+</script>
+</body>
+</html>

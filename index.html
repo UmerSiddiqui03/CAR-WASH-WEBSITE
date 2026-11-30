@@ -1,361 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shine Auto Care | Admin Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Premium car wash and auto care services. Book your appointment online.">
+<title>Shine Auto Care | Car Wash & Service</title>
 <style>
-:root{--navy:#101b35;--blue:#2563eb;--bg:#f3f6fb;--muted:#64748b}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--blue);color:white;font-weight:600}
-button.secondary{background:#e8edf5;color:#26334b}
-button.danger{background:#dc3545}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d8dfeb;border-radius:8px;background:white}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
-.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#101b35,#244c86)}
-.loginbox{background:white;width:100%;max-width:410px;padding:35px;border-radius:18px;box-shadow:0 20px 60px #0003}
-.logo{font-size:25px;font-weight:800;color:#14264a}
-.logo span{color:#2877e8}
-.sub{color:var(--muted);font-size:13px;margin-top:8px}
-.loginbox button{width:100%;margin-top:20px}
-.error{color:#c62828;font-size:13px;margin-top:12px}
-.app{display:none;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:235px;background:var(--navy);color:white;padding:25px 16px}
-.brand{font-size:20px;font-weight:800;padding:8px 12px 30px}
-.brand span{color:#60a5fa}
-.nav{width:100%;text-align:left;margin:4px 0;background:transparent;color:#cbd5e1;font-weight:500}
-.nav.active,.nav:hover{background:#263958;color:white}
-.main{margin-left:235px;padding:28px;max-width:1500px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
-.top h1{font-size:25px;margin:0}
-.panel{background:white;border:1px solid #e5eaf1;border-radius:13px;padding:20px;margin-bottom:20px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
-.metric{background:white;padding:20px;border-radius:13px;border:1px solid #e5eaf1}
-.metric small{color:var(--muted)}
-.metric strong{display:block;font-size:25px;margin-top:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #edf0f5;white-space:nowrap}
-th{color:#526078;background:#f8fafc}
-.tablewrap{overflow:auto}
-.hidden{display:none!important}
-.status{font-size:13px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-@media(max-width:850px){
-.sidebar{position:static;width:100%;padding:12px;display:flex;flex-wrap:wrap;gap:5px}
-.brand{width:100%;padding:8px}
-.nav{width:auto;font-size:12px;padding:9px}
-.main{margin:0;padding:15px}
-.cards{grid-template-columns:1fr 1fr}
-}
-@media(max-width:520px){
-.cards,.grid2,.fields{grid-template-columns:1fr}
-.top{align-items:flex-start;flex-direction:column}
-.metric strong{font-size:22px}
-}
+:root{--navy:#071827;--navy2:#0d263b;--cyan:#20c5d8;--gold:#f5b942;--ink:#142333;--muted:#667788;--paper:#f5f8fb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{text-decoration:none;color:inherit}.topbar{background:#04111d;color:#dbe8ef;padding:8px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 3px 18px #07182712}.nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px;color:var(--navy);font-size:20px}.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#087c9c);display:grid;place-items:center;color:white;font-size:21px}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:700}.navlinks a:hover{color:#079db4}.navlinks .admin-link{background:var(--navy);color:#fff;padding:10px 15px;border-radius:8px}
+.menu-btn{display:none;background:var(--navy);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:20px}
+.hero{min-height:590px;position:relative;display:flex;align-items:center;color:white;overflow:hidden;background:#071827}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s}.slide.active{opacity:1}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04111de8 0%,#04111d9c 48%,#04111d20 100%)}
+.hero-content{position:relative;z-index:2;max-width:1200px;width:100%;margin:auto;padding:85px 24px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.05;max-width:680px;margin:16px 0}.hero p{max-width:540px;color:#e1eaf0;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:13px 20px;font-weight:800;cursor:pointer;font-size:14px}.btn-primary{background:var(--cyan);color:#04202b}.btn-outline{border:1px solid #ffffffa8;color:white;background:transparent}.dots{position:absolute;z-index:3;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:9px}.dot{width:9px;height:9px;border:0;border-radius:50%;background:#ffffff77;cursor:pointer}.dot.active{background:var(--cyan);width:25px;border-radius:10px}
+section{padding:76px 22px}.container{max-width:1160px;margin:auto}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head .eyebrow{color:#079db4}.section-head h2{font-size:clamp(28px,4vw,40px);margin:8px 0;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
+.services{background:var(--paper)}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.service-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 8px 28px #0718270d;transition:.25s}.service-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #07182718}.service-card img{width:100%;height:185px;object-fit:cover;display:block}.service-body{padding:20px}.service-body h3{margin:0 0 8px;color:var(--navy)}.service-body p{font-size:14px;color:var(--muted);min-height:64px;margin:0 0 15px}.price{font-size:18px;font-weight:900;color:#079db4}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.features img{width:100%;height:390px;object-fit:cover;border-radius:18px}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.feature{background:var(--paper);padding:17px;border-radius:12px}.feature strong{display:block;color:var(--navy);margin-bottom:5px}.feature span{font-size:13px;color:var(--muted)}
+.offers{background:var(--navy);color:white}.offers .section-head h2{color:white}.offers .section-head p{color:#c5d3df}.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.offer{border:1px solid #ffffff2c;background:#ffffff0b;border-radius:14px;padding:25px}.offer h3{margin:0 0 8px;color:var(--gold)}.offer p{color:#c8d5df;margin:0}
+.booking{background:var(--paper)}.booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}.booking-info{background:var(--navy);color:white;border-radius:16px;padding:30px}.booking-info h3{font-size:25px;margin-top:0}.booking-info p{color:#c8d5df}.booking-form{background:white;padding:28px;border-radius:16px;box-shadow:0 8px 28px #0718270b}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d8e0e7;border-radius:8px;font:inherit;font-size:14px;background:white}.field textarea{min-height:95px;resize:vertical}.booking-form button{margin-top:18px;width:100%}.note{font-size:12px;color:var(--muted);margin-top:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.contact-card{padding:22px;border:1px solid #e5ebef;border-radius:12px}.contact-card h3{margin:0 0 7px;color:var(--navy)}.contact-card p{margin:0;color:var(--muted)}
+footer{background:#04111d;color:#c4d1da;padding:30px 22px;text-align:center;font-size:13px}footer strong{color:white}
+.modal{display:none;position:fixed;z-index:50;inset:0;background:#03101bd9;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:100%;max-width:420px;background:white;border-radius:16px;padding:28px;position:relative}.modal-box h2{margin:0 0 8px;color:var(--navy)}.modal-box p{color:var(--muted);font-size:14px}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:25px;cursor:pointer}.admin-demo{font-size:12px;color:#9a5b00;background:#fff5df;padding:10px;border-radius:8px;margin-top:14px}
+@media(max-width:900px){.service-grid{grid-template-columns:repeat(2,1fr)}.features{gap:28px}.booking-wrap{grid-template-columns:1fr}.hero{min-height:540px}}
+@media(max-width:650px){.topbar{justify-content:center;text-align:center}.nav{padding:11px 16px}.brand{font-size:17px}.brand-mark{width:35px;height:35px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:white;padding:18px 22px 22px;box-shadow:0 12px 15px #07182716;flex-direction:column;align-items:stretch;gap:16px}.navlinks.open{display:flex}.navlinks a{padding:5px 0}.navlinks .admin-link{text-align:center;padding:11px}.hero{min-height:520px}.hero-content{padding:65px 22px}.hero p{font-size:15px}.actions .btn{width:100%;text-align:center}section{padding:58px 17px}.service-grid{grid-template-columns:1fr 1fr;gap:12px}.service-card img{height:130px}.service-body{padding:13px}.service-body h3{font-size:15px}.service-body p{font-size:12px;min-height:75px}.price{font-size:15px}.features{grid-template-columns:1fr}.features img{height:250px}.feature-list{gap:10px}.feature{padding:13px}.offer-grid,.contact-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-form{padding:20px}.booking-info{padding:23px}}
 </style>
 </head>
 <body>
-
-<section class="login" id="loginScreen">
- <div class="loginbox">
-  <div class="logo">SHINE <span>AUTO CARE</span></div>
-  <div class="sub">STAFF MANAGEMENT PORTAL</div>
-  <h2>Administrator Login</h2>
-  <form id="loginForm">
-   <label>Username</label>
-   <input id="username" value="ADMIN" required autocomplete="username">
-   <label>Password</label>
-   <input id="password" type="password" required autocomplete="current-password">
-   <button id="loginButton">Sign In</button>
-   <div class="error" id="loginError"></div>
-  </form>
- </div>
+<div class="topbar"><span>✦ Premium Car Wash & Auto Care</span><span>Call / WhatsApp: +971 XX XXX XXXX</span></div>
+<header><nav class="nav">
+<a class="brand" href="#home"><span class="brand-mark">✦</span><span>SHINE AUTO CARE</span></a>
+<button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+<div class="navlinks" id="navlinks">
+<a href="#home" onclick="closeMenu()">Home</a><a href="#services" onclick="closeMenu()">Our Services</a><a href="#offers" onclick="closeMenu()">Offers</a><a href="#booking" onclick="closeMenu()">Book Appointment</a><a href="#contact" onclick="closeMenu()">Contact</a><a href="#" class="admin-link" onclick="openAdmin();return false">ADMIN LOGIN</a>
+</div></nav></header>
+<main>
+<section class="hero" id="home" style="padding:0">
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1607860108855-64aced1f2c9b?auto=format&fit=crop&w=1800&q=85')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1800&q=85')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1800&q=85')"></div>
+<div class="hero-content"><div class="eyebrow">Care that makes a difference</div><h1>Give Your Car the Shine It Deserves.</h1><p>Professional car washing and vehicle care with quality service, attention to detail and a finish you will love.</p><div class="actions"><a class="btn btn-primary" href="#booking">BOOK AN APPOINTMENT</a><a class="btn btn-outline" href="#services">EXPLORE SERVICES</a></div></div>
+<div class="dots"><button class="dot active" onclick="showSlide(0)" aria-label="Slide 1"></button><button class="dot" onclick="showSlide(1)" aria-label="Slide 2"></button><button class="dot" onclick="showSlide(2)" aria-label="Slide 3"></button></div>
 </section>
-
-<section class="app" id="app">
- <aside class="sidebar">
-  <div class="brand">SHINE <span>AUTO CARE</span></div>
-  <button class="nav active" data-page="dashboard">Dashboard</button>
-  <button class="nav" data-page="new">New Transaction</button>
-  <button class="nav" data-page="history">Transaction History</button>
-  <button class="nav" data-page="closing">Daily Closing</button>
-  <button class="nav" data-page="masters">Masters</button>
-  <button class="nav" id="logout">Sign Out</button>
- </aside>
-
- <main class="main">
-  <div class="top">
-   <div><h1 id="pageTitle">Dashboard</h1><div class="status" id="welcome"></div></div>
-   <button class="secondary" onclick="refreshPage()">Refresh</button>
-  </div>
-
-  <section id="dashboardPage">
-   <div class="cards">
-    <div class="metric"><small>Today's Sales</small><strong id="sales">AED 0.00</strong></div>
-    <div class="metric"><small>Receipts</small><strong id="receipts">AED 0.00</strong></div>
-    <div class="metric"><small>Today's Expenses</small><strong id="expenses">AED 0.00</strong></div>
-    <div class="metric"><small>Net Amount</small><strong id="net">AED 0.00</strong></div>
-   </div>
-   <div class="grid2">
-    <div class="metric"><small>Cash Received</small><strong id="cash">AED 0.00</strong></div>
-    <div class="metric"><small>Card Received</small><strong id="card">AED 0.00</strong></div>
-   </div>
-   <div class="panel">
-    <h3>Recent Transactions</h3>
-    <div class="tablewrap" id="recentTable">Loading...</div>
-   </div>
-  </section>
-
-  <section id="newPage" class="hidden">
-   <div class="panel">
-    <h3>Record Transaction</h3>
-    <form id="transactionForm">
-     <div class="fields">
-      <div><label>Transaction Type</label>
-       <select id="type"><option>Sale</option><option>Receipt</option><option>Expense</option></select>
-      </div>
-      <div><label>Date</label><input type="date" id="date" required></div>
-      <div><label>Category / Expense Head</label><select id="category"></select></div>
-      <div><label>Payment Method</label>
-       <select id="paymentMethod"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Credit</option></select>
-      </div>
-      <div><label>Customer</label><input id="customer" placeholder="Customer name"></div>
-      <div><label>Vehicle Plate Number</label><input id="vehiclePlate" placeholder="Vehicle plate"></div>
-      <div><label>Amount (AED)</label><input type="number" id="amount" min="0.01" step="0.01" required></div>
-      <div><label>VAT (AED)</label><input type="number" id="vat" min="0" step="0.01" value="0"></div>
-      <div><label>Discount (AED)</label><input type="number" id="discount" min="0" step="0.01" value="0"></div>
-      <div><label>Reference</label><input id="reference" placeholder="Invoice / receipt reference"></div>
-     </div>
-     <label>Description</label><textarea id="description" rows="2"></textarea>
-     <div class="panel" style="margin-top:16px;background:#f8fafc">
-      <small>Total Amount</small><h2 id="total">AED 0.00</h2>
-     </div>
-     <button id="saveButton">Save Transaction</button>
-     <button type="reset" class="secondary">Clear</button>
-    </form>
-    <div id="saveMessage" class="status"></div>
-   </div>
-  </section>
-
-  <section id="historyPage" class="hidden">
-   <div class="panel">
-    <h3>Transaction History</h3>
-    <div class="fields">
-     <div><label>Search</label><input id="search" placeholder="Customer, plate, ID..."></div>
-     <div><label>Transaction Date</label><input type="date" id="filterDate"></div>
-    </div>
-    <div class="actions"><button onclick="loadHistory()">Search</button><button class="secondary" onclick="clearFilters()">Clear Filters</button></div>
-    <div class="tablewrap" id="historyTable" style="margin-top:18px"></div>
-   </div>
-  </section>
-
-  <section id="closingPage" class="hidden">
-   <div class="panel">
-    <h3>Daily Cash Closing</h3>
-    <form id="closingForm">
-     <label>Closing Date</label><input type="date" id="closingDate" required>
-     <label>Opening Cash (AED)</label><input type="number" id="openingCash" min="0" step=".01" value="0">
-     <label>Actual Cash in Drawer (AED)</label><input type="number" id="actualCash" min="0" step=".01" required>
-     <label>Remarks</label><textarea id="remarks" rows="2"></textarea>
-     <button style="margin-top:18px">Submit Daily Closing</button>
-    </form>
-    <div id="closingMessage" class="status"></div>
-   </div>
-  </section>
-
-  <section id="mastersPage" class="hidden">
-   <div class="panel">
-    <h3>Available Master Data</h3>
-    <p class="status">These lists are currently managed in your Google Sheets database.</p>
-    <div class="grid2">
-     <div><h4>Service / Income Categories</h4><div id="masterCategories"></div></div>
-     <div><h4>Expense Heads</h4><div id="masterExpenses"></div></div>
-     <div><h4>Payment Methods</h4><div id="masterPayments"></div></div>
-    </div>
-   </div>
-  </section>
- </main>
-</section>
-
+<section class="services" id="services"><div class="container"><div class="section-head"><div class="eyebrow">What we do</div><h2>Our Services</h2><p>Choose the care your vehicle needs. Service descriptions and prices can be updated when the website is connected to its management system.</p></div>
+<div class="service-grid">
+<article class="service-card"><img src="https://images.unsplash.com/photo-1607860108855-64aced1f2c9b?auto=format&fit=crop&w=700&q=80" alt="Full car wash"><div class="service-body"><h3>Full Wash</h3><p>Complete exterior wash and finishing for a fresh, clean look.</p><div class="price">AED --</div></div></article>
+<article class="service-card"><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80" alt="Car cleaning"><div class="service-body"><h3>Half Wash</h3><p>Quick exterior cleaning to keep your vehicle looking its best.</p><div class="price">AED --</div></div></article>
+<article class="service-card"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80" alt="Oil change"><div class="service-body"><h3>Oil Change</h3><p>Routine engine oil service to help maintain smooth performance.</p><div class="price">AED --</div></div></article>
+<article class="service-card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80" alt="Vehicle servicing"><div class="service-body"><h3>Complete Servicing</h3><p>General vehicle care and maintenance based on your requirements.</p><div class="price">AED --</div></div></article>
+</div></div></section>
+<section><div class="container features"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85" alt="Clean vehicle"><div><div class="eyebrow">Why choose us</div><h2 style="font-size:36px;color:var(--navy);line-height:1.15">Your vehicle deserves professional care.</h2><p style="color:var(--muted)">We aim to make every visit convenient, reliable and worthwhile, with a focus on service quality and customer satisfaction.</p><div class="feature-list"><div class="feature"><strong>Quality Care</strong><span>Careful attention to every vehicle</span></div><div class="feature"><strong>Skilled Team</strong><span>Service-minded professionals</span></div><div class="feature"><strong>Easy Booking</strong><span>Request a convenient time online</span></div><div class="feature"><strong>Great Value</strong><span>Clear services and offers</span></div></div></div></div></section>
+<section class="offers" id="offers"><div class="container"><div class="section-head"><div class="eyebrow">Limited-time deals</div><h2>Special Offers</h2><p>Promotions can be replaced with your actual offers and validity dates.</p></div><div class="offer-grid"><div class="offer"><h3>Welcome Offer</h3><p>Ask our team about current offers for first-time customers.</p></div><div class="offer"><h3>Regular Care</h3><p>Ask about value packages for your regular vehicle care.</p></div><div class="offer"><h3>Fleet Enquiries</h3><p>Contact us to discuss service arrangements for multiple vehicles.</p></div></div></div></section>
+<section class="booking" id="booking"><div class="container"><div class="section-head"><div class="eyebrow">We are ready when you are</div><h2>Book an Appointment</h2><p>Send an appointment request. Our team can contact you to confirm the date and time.</p></div><div class="booking-wrap"><div class="booking-info"><h3>Make your next visit easy.</h3><p>Share your vehicle and preferred appointment details using the form. No customer account or login is required.</p><p>☎ +971 XX XXX XXXX</p><p>✉ info@example.com</p><p>📍 Sharjah, UAE</p></div><form class="booking-form" onsubmit="submitBooking(event)"><div class="form-grid">
+<div class="field"><label for="customer">Customer Name *</label><input id="customer" required placeholder="Your full name"></div>
+<div class="field"><label for="mobile">Mobile / WhatsApp *</label><input id="mobile" required type="tel" placeholder="+971 5X XXX XXXX"></div>
+<div class="field"><label for="plate">Vehicle Plate Number *</label><input id="plate" required placeholder="Plate number"></div>
+<div class="field"><label for="model">Vehicle Model</label><input id="model" placeholder="e.g. Toyota Camry"></div>
+<div class="field"><label for="service">Select Service *</label><select id="service" required><option value="">Choose a service</option><option>Full Wash</option><option>Half Wash</option><option>Oil Change</option><option>Complete Servicing</option></select></div>
+<div class="field"><label for="date">Preferred Date *</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Preferred Time *</label><select id="time" required><option value="">Choose time</option><option>08:00 - 10:00</option><option>10:00 - 12:00</option><option>12:00 - 14:00</option><option>14:00 - 16:00</option><option>16:00 - 18:00</option><option>18:00 - 20:00</option></select></div>
+<div class="field full"><label for="details">Additional Details</label><textarea id="details" placeholder="Tell us anything else we should know"></textarea></div>
+</div><button class="btn btn-primary" type="submit">SUBMIT APPOINTMENT REQUEST</button><div class="note">Preview only: appointment submission will be connected to Google Apps Script and WhatsApp when the backend is ready.</div></form></div></div></section>
+<section id="contact"><div class="container"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Contact Us</h2><p>Replace the sample contact information with your business details.</p></div><div class="contact-grid"><div class="contact-card"><h3>Call / WhatsApp</h3><p>+971 XX XXX XXXX</p></div><div class="contact-card"><h3>Email</h3><p>info@example.com</p></div><div class="contact-card"><h3>Location</h3><p>Sharjah, United Arab Emirates</p></div></div></div></section>
+</main>
+<footer><strong>SHINE AUTO CARE</strong><br>Professional Car Wash & Auto Care<br>© <span id="year"></span> Shine Auto Care. All rights reserved.</footer>
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" onclick="if(event.target===this)closeAdmin()"><div class="modal-box"><button class="close" onclick="closeAdmin()" aria-label="Close">×</button><h2 id="adminTitle">Staff Admin Login</h2><p>This area is reserved for authorised staff. Customer booking does not require login.</p><form onsubmit="adminPreview(event)"><div class="field"><label for="adminUser">Username</label><input id="adminUser" autocomplete="username" required></div><div class="field" style="margin-top:14px"><label for="adminPass">Password</label><input id="adminPass" type="password" autocomplete="current-password" required></div><button class="btn btn-primary" style="width:100%;margin-top:18px" type="submit">LOGIN</button></form><div class="admin-demo">Preview mode: secure staff authentication and the Daily Business Transactions application have not yet been connected. Do not enter a real password here.</div></div></div>
 <script>
-const API = "https://shine-auto-care-api.projectrelated2026.workers.dev/";
-let token = "";
-let masters = {};
-
-const $ = id => document.getElementById(id);
-const money = n => "AED " + Number(n || 0).toLocaleString("en-AE",{minimumFractionDigits:2,maximumFractionDigits:2});
-const today = () => new Date().toLocaleDateString("en-CA");
-
-async function api(action,data={}) {
- const response = await fetch(API,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({action,token,...data})
- });
- const result = await response.json();
- if(!result.success) throw new Error(result.message || "Request failed");
- return result.data;
-}
-
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("loginButton").disabled=true;
- $("loginError").textContent="Signing in...";
- try {
-  const result=await api("login",{username:$("username").value.trim(),password:$("password").value});
-  token=result.token;
-  $("loginScreen").style.display="none";
-  $("app").style.display="block";
-  $("welcome").textContent="Signed in as "+result.username;
-  $("date").value=today();
-  $("closingDate").value=today();
-  await loadMasters();
-  await loadDashboard();
- } catch(err) {
-  $("loginError").textContent=err.message;
- } finally {
-  $("loginButton").disabled=false;
- }
-});
-
-$("logout").onclick=()=>{
- token="";
- $("app").style.display="none";
- $("loginScreen").style.display="grid";
- $("password").value="";
- $("loginError").textContent="";
-};
-
-document.querySelectorAll(".nav[data-page]").forEach(btn=>{
- btn.onclick=()=>showPage(btn.dataset.page,btn);
-});
-
-function showPage(page,button){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- $(page+"Page").classList.remove("hidden");
- document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- $("pageTitle").textContent=({dashboard:"Dashboard",new:"New Transaction",history:"Transaction History",closing:"Daily Closing",masters:"Masters"})[page];
- if(page==="dashboard")loadDashboard();
- if(page==="history")loadHistory();
-}
-
-async function loadMasters(){
- masters=await api("getMasters");
- fillCategory();
- $("masterCategories").innerHTML=listHTML(masters.categories);
- $("masterExpenses").innerHTML=listHTML(masters.expenseHeads);
- $("masterPayments").innerHTML=listHTML(masters.paymentMethods);
-}
-
-function listHTML(items){
- return "<ul>"+(items||[]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+"</ul>";
-}
-
-function fillCategory(){
- const type=$("type").value;
- const items=type==="Expense"?masters.expenseHeads:masters.categories;
- $("category").innerHTML=(items||[]).map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
-}
-
-$("type").onchange=fillCategory;
-
-async function loadDashboard(){
- try{
-  const d=await api("dashboard");
-  $("sales").textContent=money(d.sales);
-  $("receipts").textContent=money(d.receipts);
-  $("expenses").textContent=money(d.expenses);
-  $("net").textContent=money(d.net);
-  $("cash").textContent=money(d.cash);
-  $("card").textContent=money(d.card);
-  $("recentTable").innerHTML=tableHTML(d.recent||[]);
- }catch(e){$("recentTable").textContent=e.message;}
-}
-
-function tableHTML(rows){
- if(!rows.length)return "<p class='status'>No transactions found.</p>";
- return `<table><thead><tr><th>ID</th><th>Date</th><th>Type</th><th>Category</th><th>Customer</th><th>Total</th><th>Payment</th></tr></thead><tbody>`+
- rows.map(r=>`<tr><td>${escapeHTML(r.transactionId)}</td><td>${escapeHTML(r.date)}</td><td>${escapeHTML(r.type)}</td><td>${escapeHTML(r.category)}</td><td>${escapeHTML(r.customer)}</td><td>${money(r.totalAmount)}</td><td>${escapeHTML(r.paymentMethod)}</td></tr>`).join("")+
- "</tbody></table>";
-}
-
-function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function calculateTotal(){
- const amount=Number($("amount").value)||0;
- const vat=Number($("vat").value)||0;
- const discount=Number($("discount").value)||0;
- $("total").textContent=money(amount+vat-discount);
-}
-["amount","vat","discount"].forEach(id=>$(id).addEventListener("input",calculateTotal));
-
-$("transactionForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("saveButton").disabled=true;
- $("saveMessage").textContent="Saving...";
- try{
-  const result=await api("saveTransaction",{
-   type:$("type").value,date:$("date").value,category:$("category").value,
-   paymentMethod:$("paymentMethod").value,customer:$("customer").value,
-   vehiclePlate:$("vehiclePlate").value,amount:$("amount").value,
-   vat:$("vat").value,discount:$("discount").value,
-   reference:$("reference").value,description:$("description").value
-  });
-  $("saveMessage").textContent="Saved successfully. Transaction: "+result.transactionId;
-  $("transactionForm").reset();
-  $("date").value=today();
-  $("vat").value="0";$("discount").value="0";
-  calculateTotal();fillCategory();
-  await loadDashboard();
- }catch(err){$("saveMessage").textContent="Error: "+err.message;}
- finally{$("saveButton").disabled=false;}
-});
-
-async function loadHistory(){
- $("historyTable").textContent="Loading...";
- try{
-  const rows=await api("getTransactions",{
-   date:$("filterDate").value,
-   search:$("search").value
-  });
-  $("historyTable").innerHTML=tableHTML(rows);
- }catch(e){$("historyTable").textContent=e.message;}
-}
-
-function clearFilters(){
- $("filterDate").value="";$("search").value="";loadHistory();
-}
-
-$("closingForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!confirm("Submit daily closing? This cannot currently be edited."))return;
- try{
-  const result=await api("closeDay",{
-   date:$("closingDate").value,
-   openingCash:$("openingCash").value,
-   actualCash:$("actualCash").value,
-   remarks:$("remarks").value
-  });
-  $("closingMessage").textContent="Closing saved. Expected cash: "+money(result.expectedCash)+" | Difference: "+money(result.difference);
- }catch(err){$("closingMessage").textContent="Error: "+err.message;}
-});
-
-async function refreshPage(){
- const active=document.querySelector(".nav.active");
- const page=active?.dataset.page||"dashboard";
- if(page==="dashboard")await loadDashboard();
- if(page==="history")await loadHistory();
-}
-
-calculateTotal();
+let currentSlide=0;const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dot');
+function showSlide(n){currentSlide=n;slides.forEach((s,i)=>s.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
+setInterval(()=>showSlide((currentSlide+1)%slides.length),5000);
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
+function closeMenu(){document.getElementById('navlinks').classList.remove('open')}
+function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+function submitBooking(e){e.preventDefault();alert('This is the website preview. Appointment saving and WhatsApp confirmation will be connected in the next development stage.');}
+function adminPreview(e){e.preventDefault();alert('Admin login is a preview only. Secure authentication will be connected later.');}
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-</body>
-</html>
+</body></html>
