@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -31,10 +31,10 @@ footer{background:#04111d;color:#c4d1da;padding:30px 22px;text-align:center;font
 </style>
 </head>
 <body>
-<div class="topbar"><span>✦ Premium Car Wash & Auto Care</span><span>Call / WhatsApp: +971 XX XXX XXXX</span></div>
+<div class="topbar"><span>âœ¦ Premium Car Wash & Auto Care</span><span>Call / WhatsApp: +971 XX XXX XXXX</span></div>
 <header><nav class="nav">
-<a class="brand" href="#home"><span class="brand-mark">✦</span><span>SHINE AUTO CARE</span></a>
-<button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+<a class="brand" href="#home"><span class="brand-mark">âœ¦</span><span>SHINE AUTO CARE</span></a>
+<button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">â˜°</button>
 <div class="navlinks" id="navlinks">
 <a href="#home" onclick="closeMenu()">Home</a><a href="#services" onclick="closeMenu()">Our Services</a><a href="#offers" onclick="closeMenu()">Offers</a><a href="#booking" onclick="closeMenu()">Book Appointment</a><a href="#contact" onclick="closeMenu()">Contact</a><a href="https://umersiddiqui03.github.io/CAR-WASH-WEBSITE/admin.html" target="_blank">ADMIN LOGIN</a>
 </div></nav></header>
@@ -55,7 +55,7 @@ footer{background:#04111d;color:#c4d1da;padding:30px 22px;text-align:center;font
 </div></div></section>
 <section><div class="container features"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85" alt="Clean vehicle"><div><div class="eyebrow">Why choose us</div><h2 style="font-size:36px;color:var(--navy);line-height:1.15">Your vehicle deserves professional care.</h2><p style="color:var(--muted)">We aim to make every visit convenient, reliable and worthwhile, with a focus on service quality and customer satisfaction.</p><div class="feature-list"><div class="feature"><strong>Quality Care</strong><span>Careful attention to every vehicle</span></div><div class="feature"><strong>Skilled Team</strong><span>Service-minded professionals</span></div><div class="feature"><strong>Easy Booking</strong><span>Request a convenient time online</span></div><div class="feature"><strong>Great Value</strong><span>Clear services and offers</span></div></div></div></div></section>
 <section class="offers" id="offers"><div class="container"><div class="section-head"><div class="eyebrow">Limited-time deals</div><h2>Special Offers</h2><p>Promotions can be replaced with your actual offers and validity dates.</p></div><div class="offer-grid"><div class="offer"><h3>Welcome Offer</h3><p>Ask our team about current offers for first-time customers.</p></div><div class="offer"><h3>Regular Care</h3><p>Ask about value packages for your regular vehicle care.</p></div><div class="offer"><h3>Fleet Enquiries</h3><p>Contact us to discuss service arrangements for multiple vehicles.</p></div></div></div></section>
-<section class="booking" id="booking"><div class="container"><div class="section-head"><div class="eyebrow">We are ready when you are</div><h2>Book an Appointment</h2><p>Send an appointment request. Our team can contact you to confirm the date and time.</p></div><div class="booking-wrap"><div class="booking-info"><h3>Make your next visit easy.</h3><p>Share your vehicle and preferred appointment details using the form. No customer account or login is required.</p><p>☎ +971 XX XXX XXXX</p><p>✉ info@example.com</p><p>📍 Sharjah, UAE</p></div><form class="booking-form" onsubmit="submitBooking(event)"><div class="form-grid">
+<section class="booking" id="booking"><div class="container"><div class="section-head"><div class="eyebrow">We are ready when you are</div><h2>Book an Appointment</h2><p>Send an appointment request. Our team can contact you to confirm the date and time.</p></div><div class="booking-wrap"><div class="booking-info"><h3>Make your next visit easy.</h3><p>Share your vehicle and preferred appointment details using the form. No customer account or login is required.</p><p>â˜Ž +971 XX XXX XXXX</p><p>âœ‰ info@example.com</p><p>ðŸ“ Sharjah, UAE</p></div><form class="booking-form" onsubmit="submitBooking(event)"><div class="form-grid">
 <div class="field"><label for="customer">Customer Name *</label><input id="customer" required placeholder="Your full name"></div>
 <div class="field"><label for="mobile">Mobile / WhatsApp *</label><input id="mobile" required type="tel" placeholder="+971 5X XXX XXXX"></div>
 <div class="field"><label for="plate">Vehicle Plate Number *</label><input id="plate" required placeholder="Plate number"></div>
@@ -67,8 +67,8 @@ footer{background:#04111d;color:#c4d1da;padding:30px 22px;text-align:center;font
 </div><button class="btn btn-primary" type="submit">SUBMIT APPOINTMENT REQUEST</button><div class="note">Preview only: appointment submission will be connected to Google Apps Script and WhatsApp when the backend is ready.</div></form></div></div></section>
 <section id="contact"><div class="container"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Contact Us</h2><p>Replace the sample contact information with your business details.</p></div><div class="contact-grid"><div class="contact-card"><h3>Call / WhatsApp</h3><p>+971 XX XXX XXXX</p></div><div class="contact-card"><h3>Email</h3><p>info@example.com</p></div><div class="contact-card"><h3>Location</h3><p>Sharjah, United Arab Emirates</p></div></div></div></section>
 </main>
-<footer><strong>SHINE AUTO CARE</strong><br>Professional Car Wash & Auto Care<br>© <span id="year"></span> Shine Auto Care. All rights reserved.</footer>
-<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" onclick="if(event.target===this)closeAdmin()"><div class="modal-box"><button class="close" onclick="closeAdmin()" aria-label="Close">×</button><h2 id="adminTitle">Staff Admin Login</h2><p>This area is reserved for authorised staff. Customer booking does not require login.</p><form onsubmit="adminPreview(event)"><div class="field"><label for="adminUser">Username</label><input id="adminUser" autocomplete="username" required></div><div class="field" style="margin-top:14px"><label for="adminPass">Password</label><input id="adminPass" type="password" autocomplete="current-password" required></div><button class="btn btn-primary" style="width:100%;margin-top:18px" type="submit">LOGIN</button></form><div class="admin-demo">Preview mode: secure staff authentication and the Daily Business Transactions application have not yet been connected. Do not enter a real password here.</div></div></div>
+<footer><strong>SHINE AUTO CARE</strong><br>Professional Car Wash & Auto Care<br>Â© <span id="year"></span> Shine Auto Care. All rights reserved.</footer>
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" onclick="if(event.target===this)closeAdmin()"><div class="modal-box"><button class="close" onclick="closeAdmin()" aria-label="Close">Ã—</button><h2 id="adminTitle">Staff Admin Login</h2><p>This area is reserved for authorised staff. Customer booking does not require login.</p><form onsubmit="adminPreview(event)"><div class="field"><label for="adminUser">Username</label><input id="adminUser" autocomplete="username" required></div><div class="field" style="margin-top:14px"><label for="adminPass">Password</label><input id="adminPass" type="password" autocomplete="current-password" required></div><button class="btn btn-primary" style="width:100%;margin-top:18px" type="submit">LOGIN</button></form><div class="admin-demo">Preview mode: secure staff authentication and the Daily Business Transactions application have not yet been connected. Do not enter a real password here.</div></div></div>
 <script>
 let currentSlide=0;const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dot');
 function showSlide(n){currentSlide=n;slides.forEach((s,i)=>s.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
@@ -81,6 +81,53 @@ function submitBooking(e){e.preventDefault();alert('This is the website preview.
 function adminPreview(e){e.preventDefault();alert('Admin login is a preview only. Secure authentication will be connected later.');}
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script>
+(async function(){
+ const API="https://shine-auto-care-api.projectrelated2026.workers.dev/";
+ try {
+  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicWebsiteContent"})});
+  const out=await res.json();
+  if(!out.success || !out.data) return;
+  const d=out.data;
+  const setText=(el,value)=>{if(el && value) el.textContent=value;};
+
+  const top=document.querySelector(".topbar span:last-child");
+  setText(top,d.phone ? "Call / WhatsApp: "+d.phone : "");
+
+  const info=document.querySelectorAll(".booking-info p");
+  if(d.phone && info[1]) info[1].textContent="☎ "+d.phone;
+  if(d.email && info[2]) info[2].textContent="✉ "+d.email;
+  if(d.location && info[3]) info[3].textContent="📍 "+d.location;
+
+  const contacts=document.querySelectorAll(".contact-card p");
+  if(d.phone && contacts[0]) contacts[0].textContent=d.phone;
+  if(d.email && contacts[1]) contacts[1].textContent=d.email;
+  if(d.location && contacts[2]) contacts[2].textContent=d.location;
+
+  if(Array.isArray(d.services)){
+   const cards=document.querySelectorAll(".service-card");
+   d.services.forEach((s,i)=>{
+    const c=cards[i]; if(!c)return;
+    setText(c.querySelector("h3"),s.name);
+    setText(c.querySelector(".service-body p"),s.description);
+    setText(c.querySelector(".price"),s.price ? "AED "+s.price : "Price on request");
+   });
+   const sel=document.getElementById("service");
+   if(sel) sel.innerHTML='<option value="">Choose a service</option>'+d.services.map(s=>'<option>'+String(s.name||"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</option>').join("");
+  }
+
+  if(Array.isArray(d.offers)){
+   const cards=document.querySelectorAll(".offer-grid .offer");
+   d.offers.forEach((s,i)=>{
+    if(!cards[i])return;
+    setText(cards[i].querySelector("h3"),s.title);
+    setText(cards[i].querySelector("p"),s.description);
+   });
+  }
+ } catch(e){console.error("Website content loading failed:",e);}
+})();
+</script>
 </body></html>
+
 
 
